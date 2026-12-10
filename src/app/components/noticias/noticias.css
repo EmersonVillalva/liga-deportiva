@@ -1,0 +1,10 @@
+.imagen-noticia {
+  height: 400px;
+  object-fit: cover;
+}
+
+@media (max-width: 576px) {
+  .imagen-noticia {
+    height: 220px;
+  }
+}

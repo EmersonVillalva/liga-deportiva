@@ -1,0 +1,26 @@
+<div class="container my-5">
+  <h1 class="mb-4">Jugadores</h1>
+
+  <app-buscador etiqueta="Buscar jugador:" (buscar)="busqueda.set($event)" />
+
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    @for (jugador of jugadoresFiltrados(); track jugador.id) {
+      <div class="col">
+        <app-tarjeta [titulo]="jugador.nombre" [texto]="nombreDeporte(jugador.deporte) + ' - ' + jugador.posicion"
+                     textoBoton="Ver ficha" (ver)="verFicha(jugador)" />
+      </div>
+    } @empty {
+      <div class="col-12"><p class="text-body-secondary">No se ha encontrado ningún jugador.</p></div>
+    }
+  </div>
+</div>
+
+<app-modal [titulo]="seleccionado()?.nombre ?? ''">
+  @if (seleccionado(); as jugador) {
+    <p><strong>Deporte:</strong> {{ nombreDeporte(jugador.deporte) }}</p>
+    <p><strong>Equipo:</strong> {{ equipos.nombre(jugador.equipoId) }}</p>
+    <p><strong>Posición:</strong> {{ jugador.posicion }}</p>
+    <p><strong>{{ jugador.estadistica }}:</strong> {{ jugador.valor }}</p>
+    <p class="mb-0"><strong>Partidos:</strong> {{ jugador.partidos }}</p>
+  }
+</app-modal>

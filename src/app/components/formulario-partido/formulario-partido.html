@@ -1,0 +1,85 @@
+<form #formulario="ngForm" (ngSubmit)="enviar(formulario)" novalidate>
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label" for="deporte">Deporte</label>
+      <select class="form-select" id="deporte" name="deporte" [(ngModel)]="datos.deporte" (ngModelChange)="cambiarDeporte()">
+        @for (deporte of deportes; track deporte.valor) {
+          <option [value]="deporte.valor">{{ deporte.nombre }}</option>
+        }
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="jornada">Jornada</label>
+      <input type="number" min="1" class="form-control" id="jornada" name="jornada" [(ngModel)]="datos.jornada" required>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label" for="local">Equipo local</label>
+      <select class="form-select" id="local" name="local" [(ngModel)]="datos.localId" required #local="ngModel"
+              [class.is-invalid]="local.invalid && local.touched">
+        <option [ngValue]="null" disabled>Elige un equipo</option>
+        @for (equipo of equiposDelDeporte(); track equipo.id) {
+          <option [ngValue]="equipo.id">{{ equipo.nombre }}</option>
+        }
+      </select>
+      <div class="invalid-feedback">Elige el equipo local.</div>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="visitante">Equipo visitante</label>
+      <select class="form-select" id="visitante" name="visitante" [(ngModel)]="datos.visitanteId" required #visitante="ngModel"
+              [class.is-invalid]="visitante.invalid && visitante.touched">
+        <option [ngValue]="null" disabled>Elige un equipo</option>
+        @for (equipo of equiposDelDeporte(); track equipo.id) {
+          <option [ngValue]="equipo.id">{{ equipo.nombre }}</option>
+        }
+      </select>
+      <div class="invalid-feedback">Elige el equipo visitante.</div>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label" for="arbitro">Árbitro</label>
+      <select class="form-select" id="arbitro" name="arbitro" [(ngModel)]="datos.arbitroId" required #arbitro="ngModel"
+              [class.is-invalid]="arbitro.invalid && arbitro.touched">
+        <option [ngValue]="null" disabled>Elige un árbitro</option>
+        @for (a of arbitrosDelDeporte(); track a.id) {
+          <option [ngValue]="a.id">{{ a.nombre }}</option>
+        }
+      </select>
+      <div class="invalid-feedback">Elige el árbitro.</div>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="fecha">Fecha y hora</label>
+      <input type="datetime-local" class="form-control" id="fecha" name="fecha" [(ngModel)]="datos.fecha" required
+             #fecha="ngModel" [class.is-invalid]="fecha.invalid && fecha.touched">
+      <div class="invalid-feedback">Pon la fecha del partido.</div>
+    </div>
+
+    <div class="col-12">
+      <label class="form-label" for="ubicacion">Ubicación</label>
+      <input type="text" class="form-control" id="ubicacion" name="ubicacion" [(ngModel)]="datos.ubicacion" required>
+    </div>
+
+    @if (partido) {
+      <div class="col-12">
+        <label class="form-label" for="resultado">Resultado definitivo (por ejemplo 2-1)</label>
+        <input type="text" class="form-control" id="resultado" name="resultado" [(ngModel)]="datos.resultado"
+               placeholder="Déjalo vacío si todavía no se ha jugado">
+        @if (partido.resultadoLocal || partido.resultadoVisitante) {
+          <div class="form-text">
+            Resultado del capitán local: <strong>{{ partido.resultadoLocal ?? '—' }}</strong> ·
+            capitán visitante: <strong>{{ partido.resultadoVisitante ?? '—' }}</strong>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  @if (error()) {
+    <div class="alert alert-danger mt-3 mb-0">{{ error() }}</div>
+  }
+
+  <div class="d-flex gap-2 justify-content-end mt-4">
+    <button type="button" class="btn btn-secondary" (click)="cancelar.emit()">Cancelar</button>
+    <button type="submit" class="btn btn-primary">{{ partido ? 'Guardar cambios' : 'Crear partido' }}</button>
+  </div>
+</form>

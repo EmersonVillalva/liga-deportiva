@@ -1,0 +1,36 @@
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.btn-animado {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.btn-animado:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+
+.card-animada {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card-animada:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
+}
+
+.dropdown-menu {
+  transition: all 0.3s ease;
+}
+
+@media (max-width: 576px) {
+  .card-img-top {
+    height: 150px;
+  }
+}

@@ -1,0 +1,492 @@
+{
+  "usuarios": [
+    {
+      "id": 1,
+      "nombre": "Administrador",
+      "usuario": "admin",
+      "tipo": "admin",
+      "equipoId": null,
+      "arbitroId": null,
+      "password": "e1df62bf37b321578d7c86e35819e90e:7fbef6b52f11f6a3139cd2c28bd2632c08cf8bf1a75c9494dd100806c089bc74f62b22dd6588cba045fde96d607af1410041e16a11ee68c144e266dfd6e5b1cc"
+    },
+    {
+      "id": 2,
+      "nombre": "Juan Pérez",
+      "usuario": "juan",
+      "tipo": "capitán",
+      "equipoId": 1,
+      "arbitroId": null,
+      "password": "cf4f812b41844fd9348715c600d2df2d:1e279ae9ae5927102da96de6f433dc953469088854f0a163eb1aa8d25a0a823e27439f23df8067909913355858a5c0658e0f94ebd6d727a9923a14e5bfe2b8b5"
+    },
+    {
+      "id": 3,
+      "nombre": "Carlos Díaz",
+      "usuario": "carlos",
+      "tipo": "capitán",
+      "equipoId": 2,
+      "arbitroId": null,
+      "password": "5d4e6721dabb60bd9eea6af28a7eb6d2:5db9d2f07a10a77ab12048efe4fa8e904f32980ac6e6198cdde339c335bc988d670cebb00a66686d1bc23b2bc2e8adf644b9601e29e76e4e0e0759338e88e131"
+    },
+    {
+      "id": 4,
+      "nombre": "Ana López",
+      "usuario": "ana",
+      "tipo": "capitán",
+      "equipoId": 4,
+      "arbitroId": null,
+      "password": "678f2017aeb1037ece50f48613fca1fb:4e73194e00969bb2975e72508b8451353eea96878074772cf941cc85d2217aa45f6ebffa9eb941a92a864d90272b5ec5625e9b20c66f2d72d58e758ab2a520b5"
+    },
+    {
+      "id": 5,
+      "nombre": "Pedro Martín",
+      "usuario": "pedro",
+      "tipo": "árbitro",
+      "equipoId": null,
+      "arbitroId": 1,
+      "password": "5beaf5dd825fb9c138c1257ddb671760:60cf958f536498664352c2ff0e2671fd434f76cd3e99df6ddee67159d657acf3a31534bdea325a0761b3b0b21fb14caf74677b365272081b12ddd50005e33de2"
+    },
+    {
+      "id": 6,
+      "nombre": "María Ruiz",
+      "usuario": "maria",
+      "tipo": "árbitro",
+      "equipoId": null,
+      "arbitroId": 2,
+      "password": "37b44eefa59aee70036d08726f862964:0c91b053dce246a009d1cd633fe74ac39f932902e2d4e504941438a8ca075eb0c16ad24ef529c2a12d459e8b6e0223b40c34328e7b76329801923abdd0033730"
+    },
+    {
+      "id": 7,
+      "nombre": "Lucía Romero",
+      "usuario": "lucia",
+      "tipo": "normal",
+      "equipoId": 1,
+      "arbitroId": null,
+      "password": "8c21c958463e1c2e3802126886c39c8c:655221848b5bb671b6529ca9c831c010f2c0fe34d5c844c1eab0d63437c740032139d83f3b1b794c310d42a470081ee3dc97ddb1669fcf0b985ab1c09a6dd6a6"
+    }
+  ],
+  "equipos": [
+    {
+      "id": 1,
+      "nombre": "Equipo Fútbol A",
+      "deporte": "futbol",
+      "capitan": "Juan Pérez",
+      "numJugadores": 11
+    },
+    {
+      "id": 2,
+      "nombre": "Equipo Fútbol B",
+      "deporte": "futbol",
+      "capitan": "Carlos Díaz",
+      "numJugadores": 11
+    },
+    {
+      "id": 3,
+      "nombre": "Equipo Fútbol C",
+      "deporte": "futbol",
+      "capitan": "Javier Ruiz",
+      "numJugadores": 12
+    },
+    {
+      "id": 4,
+      "nombre": "Equipo Baloncesto A",
+      "deporte": "baloncesto",
+      "capitan": "Ana López",
+      "numJugadores": 10
+    },
+    {
+      "id": 5,
+      "nombre": "Equipo Baloncesto B",
+      "deporte": "baloncesto",
+      "capitan": "Laura Sanz",
+      "numJugadores": 10
+    },
+    {
+      "id": 6,
+      "nombre": "Equipo Tenis A",
+      "deporte": "tenis",
+      "capitan": "Luis Gómez",
+      "numJugadores": 4
+    },
+    {
+      "id": 7,
+      "nombre": "Equipo Tenis B",
+      "deporte": "tenis",
+      "capitan": "Marta Gil",
+      "numJugadores": 4
+    }
+  ],
+  "jugadores": [
+    {
+      "id": 1,
+      "nombre": "Juan Pérez",
+      "deporte": "futbol",
+      "posicion": "Delantero",
+      "equipoId": 1,
+      "estadistica": "Goles",
+      "valor": 12,
+      "partidos": 10
+    },
+    {
+      "id": 2,
+      "nombre": "Lucía Romero",
+      "deporte": "futbol",
+      "posicion": "Defensa",
+      "equipoId": 1,
+      "estadistica": "Goles",
+      "valor": 2,
+      "partidos": 9
+    },
+    {
+      "id": 3,
+      "nombre": "Carlos Díaz",
+      "deporte": "futbol",
+      "posicion": "Centrocampista",
+      "equipoId": 2,
+      "estadistica": "Goles",
+      "valor": 5,
+      "partidos": 10
+    },
+    {
+      "id": 4,
+      "nombre": "Ana López",
+      "deporte": "baloncesto",
+      "posicion": "Base",
+      "equipoId": 4,
+      "estadistica": "Puntos",
+      "valor": 145,
+      "partidos": 10
+    },
+    {
+      "id": 5,
+      "nombre": "Laura Sanz",
+      "deporte": "baloncesto",
+      "posicion": "Pívot",
+      "equipoId": 5,
+      "estadistica": "Puntos",
+      "valor": 98,
+      "partidos": 10
+    },
+    {
+      "id": 6,
+      "nombre": "Luis Gómez",
+      "deporte": "tenis",
+      "posicion": "Individual",
+      "equipoId": 6,
+      "estadistica": "Victorias",
+      "valor": 8,
+      "partidos": 10
+    },
+    {
+      "id": 7,
+      "nombre": "Marta Gil",
+      "deporte": "tenis",
+      "posicion": "Dobles",
+      "equipoId": 7,
+      "estadistica": "Victorias",
+      "valor": 6,
+      "partidos": 9
+    }
+  ],
+  "arbitros": [
+    {
+      "id": 1,
+      "nombre": "Pedro Martín",
+      "deporte": "futbol",
+      "experiencia": 10,
+      "partidosArbitrados": 120
+    },
+    {
+      "id": 2,
+      "nombre": "María Ruiz",
+      "deporte": "baloncesto",
+      "experiencia": 5,
+      "partidosArbitrados": 60
+    },
+    {
+      "id": 3,
+      "nombre": "Sergio Vidal",
+      "deporte": "tenis",
+      "experiencia": 3,
+      "partidosArbitrados": 25
+    }
+  ],
+  "partidos": [
+    {
+      "id": 1,
+      "deporte": "futbol",
+      "jornada": 1,
+      "localId": 1,
+      "visitanteId": 2,
+      "arbitroId": 1,
+      "fecha": "2026-10-17T10:00",
+      "ubicacion": "Campo de fútbol del instituto",
+      "resultado": "2-1",
+      "resultadoLocal": "2-1",
+      "resultadoVisitante": "2-1",
+      "estado": "finalizado"
+    },
+    {
+      "id": 2,
+      "deporte": "futbol",
+      "jornada": 2,
+      "localId": 2,
+      "visitanteId": 3,
+      "arbitroId": 1,
+      "fecha": "2026-10-24T10:00",
+      "ubicacion": "Campo de fútbol del instituto",
+      "resultado": "0-0",
+      "resultadoLocal": "0-0",
+      "resultadoVisitante": "0-0",
+      "estado": "finalizado"
+    },
+    {
+      "id": 3,
+      "deporte": "futbol",
+      "jornada": 3,
+      "localId": 3,
+      "visitanteId": 1,
+      "arbitroId": 1,
+      "fecha": "2026-10-31T10:00",
+      "ubicacion": "Campo de fútbol del instituto",
+      "resultado": "1-3",
+      "resultadoLocal": "1-3",
+      "resultadoVisitante": "1-3",
+      "estado": "finalizado"
+    },
+    {
+      "id": 4,
+      "deporte": "baloncesto",
+      "jornada": 1,
+      "localId": 4,
+      "visitanteId": 5,
+      "arbitroId": 2,
+      "fecha": "2026-10-18T17:00",
+      "ubicacion": "Pabellón central",
+      "resultado": "78-65",
+      "resultadoLocal": "78-65",
+      "resultadoVisitante": "78-65",
+      "estado": "finalizado"
+    },
+    {
+      "id": 5,
+      "deporte": "baloncesto",
+      "jornada": 2,
+      "localId": 5,
+      "visitanteId": 4,
+      "arbitroId": 2,
+      "fecha": "2026-11-08T17:00",
+      "ubicacion": "Pabellón central",
+      "resultado": "70-72",
+      "resultadoLocal": "70-72",
+      "resultadoVisitante": "70-72",
+      "estado": "finalizado"
+    },
+    {
+      "id": 6,
+      "deporte": "tenis",
+      "jornada": 1,
+      "localId": 6,
+      "visitanteId": 7,
+      "arbitroId": 3,
+      "fecha": "2026-10-25T11:00",
+      "ubicacion": "Pistas de tenis",
+      "resultado": "2-1",
+      "resultadoLocal": "2-1",
+      "resultadoVisitante": "2-1",
+      "estado": "finalizado"
+    },
+    {
+      "id": 7,
+      "deporte": "futbol",
+      "jornada": 4,
+      "localId": 2,
+      "visitanteId": 1,
+      "arbitroId": 1,
+      "fecha": "2026-11-28T10:00",
+      "ubicacion": "Campo de fútbol del instituto",
+      "resultado": null,
+      "resultadoLocal": "1-1",
+      "resultadoVisitante": "1-2",
+      "estado": "revision"
+    },
+    {
+      "id": 8,
+      "deporte": "futbol",
+      "jornada": 5,
+      "localId": 1,
+      "visitanteId": 2,
+      "arbitroId": 1,
+      "fecha": "2026-12-05T10:00",
+      "ubicacion": "Campo de fútbol del instituto",
+      "resultado": null,
+      "resultadoLocal": null,
+      "resultadoVisitante": null,
+      "estado": "programado"
+    },
+    {
+      "id": 9,
+      "deporte": "baloncesto",
+      "jornada": 3,
+      "localId": 4,
+      "visitanteId": 5,
+      "arbitroId": 2,
+      "fecha": "2026-12-05T17:00",
+      "ubicacion": "Pabellón central",
+      "resultado": null,
+      "resultadoLocal": "80-75",
+      "resultadoVisitante": null,
+      "estado": "programado"
+    },
+    {
+      "id": 10,
+      "deporte": "futbol",
+      "jornada": 6,
+      "localId": 3,
+      "visitanteId": 1,
+      "arbitroId": 1,
+      "fecha": "2027-01-16T10:00",
+      "ubicacion": "Campo de fútbol del instituto",
+      "resultado": null,
+      "resultadoLocal": null,
+      "resultadoVisitante": null,
+      "estado": "programado"
+    },
+    {
+      "id": 11,
+      "deporte": "baloncesto",
+      "jornada": 4,
+      "localId": 5,
+      "visitanteId": 4,
+      "arbitroId": 2,
+      "fecha": "2027-01-17T17:00",
+      "ubicacion": "Pabellón central",
+      "resultado": null,
+      "resultadoLocal": null,
+      "resultadoVisitante": null,
+      "estado": "programado"
+    },
+    {
+      "id": 12,
+      "deporte": "futbol",
+      "jornada": 7,
+      "localId": 2,
+      "visitanteId": 3,
+      "arbitroId": 1,
+      "fecha": "2027-01-23T10:00",
+      "ubicacion": "Campo de fútbol del instituto",
+      "resultado": null,
+      "resultadoLocal": null,
+      "resultadoVisitante": null,
+      "estado": "programado"
+    },
+    {
+      "id": 13,
+      "deporte": "tenis",
+      "jornada": 2,
+      "localId": 7,
+      "visitanteId": 6,
+      "arbitroId": 3,
+      "fecha": "2027-01-24T11:00",
+      "ubicacion": "Pistas de tenis",
+      "resultado": null,
+      "resultadoLocal": null,
+      "resultadoVisitante": null,
+      "estado": "programado"
+    }
+  ],
+  "noticias": [
+    {
+      "id": 1,
+      "titulo": "Comienza la liga",
+      "resumen": "Arranca la nueva temporada.",
+      "texto": "La liga arranca con fuerza esta temporada con más equipos que nunca.",
+      "imagen": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200&h=400&fit=crop"
+    },
+    {
+      "id": 2,
+      "titulo": "Nuevos árbitros",
+      "resumen": "El comité crece este año.",
+      "texto": "Se incorporan nuevos árbitros al comité de la liga.",
+      "imagen": "https://images.unsplash.com/photo-1546519638-68e109498ffc?w=1200&h=400&fit=crop"
+    },
+    {
+      "id": 3,
+      "titulo": "Final de temporada",
+      "resumen": "Ya hay sede para la gran final.",
+      "texto": "La final se celebrará en el pabellón central.",
+      "imagen": "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=1200&h=400&fit=crop"
+    }
+  ],
+  "clasificaciones": [
+    {
+      "deporte": "futbol",
+      "pos": 1,
+      "equipo": "Equipo Fútbol A",
+      "pj": 2,
+      "pg": 2,
+      "pe": 0,
+      "pp": 0,
+      "puntos": 6
+    },
+    {
+      "deporte": "futbol",
+      "pos": 2,
+      "equipo": "Equipo Fútbol B",
+      "pj": 2,
+      "pg": 0,
+      "pe": 1,
+      "pp": 1,
+      "puntos": 1
+    },
+    {
+      "deporte": "futbol",
+      "pos": 3,
+      "equipo": "Equipo Fútbol C",
+      "pj": 2,
+      "pg": 0,
+      "pe": 1,
+      "pp": 1,
+      "puntos": 1
+    },
+    {
+      "deporte": "baloncesto",
+      "pos": 1,
+      "equipo": "Equipo Baloncesto A",
+      "pj": 2,
+      "pg": 2,
+      "pe": 0,
+      "pp": 0,
+      "puntos": 4
+    },
+    {
+      "deporte": "baloncesto",
+      "pos": 2,
+      "equipo": "Equipo Baloncesto B",
+      "pj": 2,
+      "pg": 0,
+      "pe": 0,
+      "pp": 2,
+      "puntos": 2
+    },
+    {
+      "deporte": "tenis",
+      "pos": 1,
+      "equipo": "Equipo Tenis A",
+      "pj": 1,
+      "pg": 1,
+      "pe": 0,
+      "pp": 0,
+      "puntos": 2
+    },
+    {
+      "deporte": "tenis",
+      "pos": 2,
+      "equipo": "Equipo Tenis B",
+      "pj": 1,
+      "pg": 0,
+      "pe": 0,
+      "pp": 1,
+      "puntos": 0
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+<div class="container my-5">
+  <h1 class="mb-4">Equipos</h1>
+
+  <app-filtro-competicion [valor]="filtro()" (cambio)="filtro.set($event)" />
+
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    @for (equipo of equiposFiltrados(); track equipo.id) {
+      <div class="col">
+        <app-tarjeta [titulo]="equipo.nombre" [etiqueta]="nombreDeporte(equipo.deporte)"
+                     [texto]="'Capitán: ' + equipo.capitan" (ver)="verDetalle(equipo)" />
+      </div>
+    } @empty {
+      <div class="col-12"><p class="text-body-secondary">No hay equipos en esta competición.</p></div>
+    }
+  </div>
+</div>
+
+<app-modal [titulo]="seleccionado()?.nombre ?? ''">
+  @if (seleccionado(); as equipo) {
+    <p><strong>Deporte:</strong> {{ nombreDeporte(equipo.deporte) }}</p>
+    <p><strong>Capitán:</strong> {{ equipo.capitan }}</p>
+    <p class="mb-0"><strong>Jugadores:</strong> {{ equipo.numJugadores }}</p>
+  }
+</app-modal>

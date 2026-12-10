@@ -1,0 +1,38 @@
+<div #modal class="modal fade" id="modalInscripcion" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Inscripción</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <form #formulario="ngForm" (ngSubmit)="enviar()" novalidate>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label" for="campoNombre">Nombre</label>
+            <input #campoNombre type="text" class="form-control" id="campoNombre" name="nombre" required
+                   [(ngModel)]="datos.nombre" #nombre="ngModel" [class.is-invalid]="nombre.invalid && nombre.touched">
+            <div class="invalid-feedback">Escribe tu nombre.</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="campoEmail">Email</label>
+            <input type="email" class="form-control" id="campoEmail" name="email" required email
+                   [(ngModel)]="datos.email" #email="ngModel" [class.is-invalid]="email.invalid && email.touched">
+            <div class="invalid-feedback">Escribe un email válido.</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="campoCompeticion">Competición</label>
+            <select class="form-select" id="campoCompeticion" name="competicion" [(ngModel)]="datos.competicion">
+              @for (deporte of deportes; track deporte.valor) {
+                <option [value]="deporte.valor">{{ deporte.nombre }}</option>
+              }
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary btn-animado">Enviar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

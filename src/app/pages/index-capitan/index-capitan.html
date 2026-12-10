@@ -1,0 +1,48 @@
+<div class="container my-5">
+  <h1 class="mb-1">Panel de capitán</h1>
+  <p class="lead text-body-secondary">
+    Hola, {{ usuario()?.nombre }}. Eres capitán de
+    <strong>{{ equipos.nombre(usuario()?.equipoId ?? null) }}</strong>.
+  </p>
+
+  @if (cargando()) {
+    <div class="text-center my-5"><div class="spinner-border text-primary" role="status"></div></div>
+  } @else {
+    <h2 class="h4 mt-4 mb-1">Pendientes de resultado <span class="badge text-bg-info">{{ pendientes().length }}</span></h2>
+    <p class="small text-body-secondary">
+      Si los dos capitanes ponéis el mismo resultado se guarda como definitivo. Si no coinciden, lo revisa un administrador.
+    </p>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      @for (partido of pendientes(); track partido.id) {
+        <div class="col">
+          <app-tarjeta-partido [partido]="partido" modo="capitan" [miEquipoId]="usuario()?.equipoId ?? null"
+                               (resultadoEnviado)="enviarResultado($event)" />
+        </div>
+      } @empty {
+        <div class="col-12"><p class="text-body-secondary">No tienes resultados pendientes.</p></div>
+      }
+    </div>
+
+    <h2 class="h4 mt-5 mb-3">Próximos partidos</h2>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      @for (partido of proximos(); track partido.id) {
+        <div class="col">
+          <app-tarjeta-partido [partido]="partido" modo="capitan" [miEquipoId]="usuario()?.equipoId ?? null" />
+        </div>
+      } @empty {
+        <div class="col-12"><p class="text-body-secondary">No hay partidos programados.</p></div>
+      }
+    </div>
+
+    <h2 class="h4 mt-5 mb-3">Partidos finalizados</h2>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      @for (partido of finalizados(); track partido.id) {
+        <div class="col">
+          <app-tarjeta-partido [partido]="partido" [miEquipoId]="usuario()?.equipoId ?? null" />
+        </div>
+      } @empty {
+        <div class="col-12"><p class="text-body-secondary">Todavía no hay partidos finalizados.</p></div>
+      }
+    </div>
+  }
+</div>

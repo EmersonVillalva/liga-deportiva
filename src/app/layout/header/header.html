@@ -1,0 +1,38 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/" (click)="cerrarMenu()">Liga Instituto</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navPrincipal"
+            aria-controls="navPrincipal" aria-expanded="false" aria-label="Abrir menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navPrincipal" #menu>
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        @for (enlace of enlaces; track enlace.ruta) {
+          <li class="nav-item">
+            <a class="nav-link text-nowrap" [routerLink]="enlace.ruta" routerLinkActive="active"
+               [routerLinkActiveOptions]="{ exact: enlace.ruta === '/' }" (click)="cerrarMenu()">{{ enlace.texto }}</a>
+          </li>
+        }
+
+        @if (auth.usuario(); as usuario) {
+          <li class="nav-item dropdown ms-lg-3">
+            <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown"
+               aria-expanded="false" id="menuUsuario">
+              {{ usuario.nombre }} <span class="badge text-bg-primary ms-1">{{ usuario.tipo }}</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="menuUsuario">
+              <li><a class="dropdown-item" [routerLink]="auth.rutaPanel()" (click)="cerrarMenu()">Mi panel</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><button type="button" class="dropdown-item" (click)="cerrarSesion()">Cerrar sesión</button></li>
+            </ul>
+          </li>
+        } @else {
+          <li class="nav-item ms-lg-3 my-2 my-lg-0">
+            <a class="btn btn-primary btn-sm btn-animado" routerLink="/login" (click)="cerrarMenu()">Iniciar sesión</a>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</nav>

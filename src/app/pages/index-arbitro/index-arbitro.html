@@ -1,0 +1,26 @@
+<div class="container my-5">
+  <h1 class="mb-1">Panel de árbitro</h1>
+  <p class="lead text-body-secondary">Hola, {{ usuario()?.nombre }}. Estos son los partidos que tienes asignados.</p>
+
+  @if (cargando()) {
+    <div class="text-center my-5"><div class="spinner-border text-primary" role="status"></div></div>
+  } @else {
+    <h2 class="h4 mt-4 mb-3">Próximos partidos que arbitras <span class="badge text-bg-primary">{{ proximos().length }}</span></h2>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      @for (partido of proximos(); track partido.id) {
+        <div class="col"><app-tarjeta-partido [partido]="partido" /></div>
+      } @empty {
+        <div class="col-12"><p class="text-body-secondary">No tienes partidos asignados próximamente.</p></div>
+      }
+    </div>
+
+    <h2 class="h4 mt-5 mb-3">Partidos ya arbitrados</h2>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      @for (partido of arbitrados(); track partido.id) {
+        <div class="col"><app-tarjeta-partido [partido]="partido" /></div>
+      } @empty {
+        <div class="col-12"><p class="text-body-secondary">Todavía no has arbitrado ningún partido.</p></div>
+      }
+    </div>
+  }
+</div>

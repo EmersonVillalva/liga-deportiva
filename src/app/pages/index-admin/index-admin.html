@@ -1,0 +1,47 @@
+<div class="container my-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+      <h1 class="mb-1">Administración</h1>
+      <p class="lead text-body-secondary mb-0">Hola, {{ usuario()?.nombre }}. Gestiona los partidos de la liga.</p>
+    </div>
+    <button type="button" class="btn btn-primary btn-lg btn-animado" (click)="nuevoPartido()">+ Nuevo partido</button>
+  </div>
+
+  @if (pendientesRevision() > 0) {
+    <div class="alert alert-warning d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <span>Hay <strong>{{ pendientesRevision() }}</strong> partido(s) en los que los capitanes no coinciden.</span>
+      <button type="button" class="btn btn-sm btn-warning" (click)="filtroEstado.set('revision')">Ver pendientes</button>
+    </div>
+  }
+
+  <div class="btn-group flex-wrap mb-4" role="group" aria-label="Filtrar por estado">
+    @for (f of filtros; track f.valor) {
+      <button type="button" class="btn" [class.btn-dark]="filtroEstado() === f.valor"
+              [class.btn-outline-dark]="filtroEstado() !== f.valor" (click)="filtroEstado.set(f.valor)">
+        {{ f.texto }}
+      </button>
+    }
+  </div>
+
+  @if (cargando()) {
+    <div class="text-center my-5"><div class="spinner-border text-primary" role="status"></div></div>
+  } @else {
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      @for (partido of partidosFiltrados(); track partido.id) {
+        <div class="col">
+          <app-tarjeta-partido [partido]="partido" modo="admin"
+                               (editar)="editarPartido($event)" />
+        </div>
+      } @empty {
+        <div class="col-12"><p class="text-body-secondary">No hay partidos con este filtro.</p></div>
+      }
+    </div>
+  }
+</div>
+
+<app-modal [titulo]="partidoEditando() ? 'Editar partido' : 'Nuevo partido'" [mostrarPie]="false"
+           (cerrado)="alCerrarModal()">
+  @if (formularioVisible()) {
+    <app-formulario-partido [partido]="partidoEditando()" (guardar)="guardar($event)" (cancelar)="modal.cerrar()" />
+  }
+</app-modal>

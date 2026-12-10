@@ -1,0 +1,32 @@
+<div class="container my-5">
+  <h1 class="mb-4">Resultados</h1>
+
+  <app-filtro-competicion [valor]="filtro()" (cambio)="filtro.set($event)" />
+
+  @if (cargando()) {
+    <div class="text-center my-5"><div class="spinner-border text-primary" role="status"></div></div>
+  } @else if (error()) {
+    <div class="alert alert-danger">{{ error() }}</div>
+  } @else {
+    <div class="table-responsive">
+      <table class="table table-striped table-hover">
+        <thead class="table-dark">
+          <tr><th>Jornada</th><th>Local</th><th>Visitante</th><th>Resultado</th><th>Competición</th></tr>
+        </thead>
+        <tbody>
+          @for (partido of filtrados(); track partido.id) {
+            <tr>
+              <td>J{{ partido.jornada }}</td>
+              <td>{{ equipos.nombre(partido.localId) }}</td>
+              <td>{{ equipos.nombre(partido.visitanteId) }}</td>
+              <td>{{ partido.resultado }}</td>
+              <td>{{ nombreDeporte(partido.deporte) }}</td>
+            </tr>
+          } @empty {
+            <tr><td colspan="5" class="text-center text-body-secondary">Todavía no hay resultados.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

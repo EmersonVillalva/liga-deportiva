@@ -1,0 +1,25 @@
+<div class="container my-5">
+  <h1 class="mb-4">Árbitros</h1>
+
+  <app-buscador etiqueta="Buscar árbitro:" (buscar)="busqueda.set($event)" />
+
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    @for (arbitro of arbitrosFiltrados(); track arbitro.id) {
+      <div class="col">
+        <app-tarjeta [titulo]="arbitro.nombre"
+                     [texto]="nombreDeporte(arbitro.deporte) + ' - ' + arbitro.experiencia + ' años de experiencia'"
+                     textoBoton="Ver ficha" (ver)="verFicha(arbitro)" />
+      </div>
+    } @empty {
+      <div class="col-12"><p class="text-body-secondary">No se ha encontrado ningún árbitro.</p></div>
+    }
+  </div>
+</div>
+
+<app-modal [titulo]="seleccionado()?.nombre ?? ''">
+  @if (seleccionado(); as arbitro) {
+    <p><strong>Deporte:</strong> {{ nombreDeporte(arbitro.deporte) }}</p>
+    <p><strong>Experiencia:</strong> {{ arbitro.experiencia }} años</p>
+    <p class="mb-0"><strong>Partidos arbitrados:</strong> {{ arbitro.partidosArbitrados }}</p>
+  }
+</app-modal>

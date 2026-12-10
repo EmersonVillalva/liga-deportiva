@@ -1,0 +1,9 @@
+<div class="mb-4">
+  <label class="form-label" for="filtroCompeticion">{{ etiqueta }}</label>
+  <select class="form-select" id="filtroCompeticion" (change)="seleccionar($event)">
+    <option value="todos" [selected]="valor === 'todos'">Todos</option>
+    @for (deporte of deportes; track deporte.valor) {
+      <option [value]="deporte.valor" [selected]="valor === deporte.valor">{{ deporte.nombre }}</option>
+    }
+  </select>
+</div>

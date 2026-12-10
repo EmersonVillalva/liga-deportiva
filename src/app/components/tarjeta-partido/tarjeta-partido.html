@@ -1,0 +1,71 @@
+<div class="card h-100 shadow-sm" [class.border-warning]="partido.estado === 'revision'">
+  <div class="card-header d-flex justify-content-between align-items-center gap-2">
+    <small>{{ nombreDeporte(partido.deporte) }} · Jornada {{ partido.jornada }}</small>
+    <span class="badge" [class]="claseEstado">{{ textoEstado }}</span>
+  </div>
+
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center text-center gap-2 mb-3">
+      <div class="equipo fw-semibold" [class.text-primary]="miEquipoId === partido.localId">
+        {{ equipos.nombre(partido.localId) }}
+      </div>
+      <div class="marcador fs-4 fw-bold">{{ partido.resultado ?? 'vs' }}</div>
+      <div class="equipo fw-semibold" [class.text-primary]="miEquipoId === partido.visitanteId">
+        {{ equipos.nombre(partido.visitanteId) }}
+      </div>
+    </div>
+
+    <ul class="list-unstyled small text-body-secondary mb-0">
+      <li><strong>Fecha:</strong> {{ partido.fecha | date: 'dd/MM/yyyy HH:mm' }}</li>
+      <li><strong>Lugar:</strong> {{ partido.ubicacion }}</li>
+      <li><strong>Árbitro:</strong> {{ arbitros.nombre(partido.arbitroId) }}</li>
+    </ul>
+
+    @if (modo !== 'lectura' && partido.estado !== 'finalizado' && (partido.resultadoLocal || partido.resultadoVisitante)) {
+      <div class="alert alert-light small mt-3 mb-0 py-2">
+        Capitán local: <strong>{{ partido.resultadoLocal ?? 'pendiente' }}</strong><br>
+        Capitán visitante: <strong>{{ partido.resultadoVisitante ?? 'pendiente' }}</strong>
+      </div>
+    }
+  </div>
+
+  @if (modo === 'capitan') {
+    <div class="card-footer">
+      @if (partido.estado === 'finalizado') {
+        <small class="text-success">Resultado definitivo confirmado.</small>
+      } @else if (!jugado) {
+        <small class="text-body-secondary">Podrás poner el resultado cuando se haya jugado el partido.</small>
+      } @else {
+        @if (miResultado) {
+          <small class="d-block mb-2">
+            Tu resultado: <strong>{{ miResultado }}</strong>.
+            @if (partido.estado === 'revision') {
+              No coincide con el del otro capitán: lo revisará un administrador.
+            } @else {
+              Falta que lo confirme el otro capitán.
+            }
+          </small>
+        }
+        <form class="d-flex align-items-center gap-2" (ngSubmit)="enviarResultado()">
+          <input type="number" min="0" class="form-control form-control-sm" name="local" required
+                 [(ngModel)]="tantosLocal" aria-label="Tantos del equipo local" placeholder="Local">
+          <span>-</span>
+          <input type="number" min="0" class="form-control form-control-sm" name="visitante" required
+                 [(ngModel)]="tantosVisitante" aria-label="Tantos del equipo visitante" placeholder="Visit.">
+          <button type="submit" class="btn btn-primary btn-sm text-nowrap"
+                  [disabled]="tantosLocal === null || tantosVisitante === null">
+            {{ miResultado ? 'Corregir' : 'Enviar' }}
+          </button>
+        </form>
+      }
+    </div>
+  }
+
+  @if (modo === 'admin') {
+    <div class="card-footer">
+      <button type="button" class="btn btn-outline-primary btn-sm" (click)="editar.emit(partido)">
+        {{ partido.estado === 'revision' ? 'Revisar' : 'Editar' }}
+      </button>
+    </div>
+  }
+</div>

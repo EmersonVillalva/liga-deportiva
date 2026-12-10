@@ -1,0 +1,12 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.equipo {
+  flex: 1 1 0;
+}
+
+.marcador {
+  min-width: 4.5rem;
+}

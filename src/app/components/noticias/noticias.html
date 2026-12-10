@@ -1,0 +1,37 @@
+<section class="container my-5">
+  <h2 class="text-center mb-4">Noticias recientes</h2>
+
+  @if (noticias().length) {
+    <p class="text-center text-body-secondary">Noticia {{ actual() + 1 }} de {{ noticias().length }}</p>
+
+    <div #carrusel id="carruselNoticias" class="carousel slide">
+      <div class="carousel-inner rounded">
+        @for (noticia of noticias(); track noticia.id) {
+          <div class="carousel-item" [class.active]="$first">
+            <img [src]="noticia.imagen" class="d-block w-100 imagen-noticia" [alt]="noticia.titulo">
+            <div class="carousel-caption d-none d-md-block">
+              <h5>{{ noticia.titulo }}</h5>
+              <p>{{ noticia.resumen }}</p>
+              <button type="button" class="btn btn-primary btn-animado" (click)="leerMas(noticia)">Leer más</button>
+            </div>
+          </div>
+        }
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carruselNoticias" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Anterior</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carruselNoticias" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Siguiente</span>
+      </button>
+    </div>
+
+  } @else {
+    <p class="text-center text-body-secondary">Cargando noticias...</p>
+  }
+</section>
+
+<app-modal [titulo]="seleccionada()?.titulo ?? ''">
+  <p>{{ seleccionada()?.texto }}</p>
+</app-modal>

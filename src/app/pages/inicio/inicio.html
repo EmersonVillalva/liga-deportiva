@@ -1,0 +1,54 @@
+<header class="hero text-white text-center d-flex align-items-center">
+  <div class="container">
+    <h1 class="display-4 fw-bold">Liga Deportiva del Instituto</h1>
+    <p class="lead">Pasión, equipo y deporte. ¡Vive la liga!</p>
+    <div class="d-flex flex-wrap justify-content-center gap-2">
+      <a routerLink="/equipos" class="btn btn-primary btn-lg btn-animado">Ver equipos</a>
+      <button type="button" class="btn btn-outline-light btn-lg btn-animado" (click)="inscripcion.abrir()">Inscribirse</button>
+    </div>
+  </div>
+</header>
+
+<app-noticias />
+
+<section class="container my-5">
+  <h2 class="text-center mb-4">Competiciones</h2>
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+    @for (competicion of competiciones; track competicion.nombre) {
+      <div class="col">
+        <div class="card card-animada h-100">
+          <img [src]="competicion.imagen" class="card-img-top" [alt]="competicion.nombre">
+          <div class="card-body">
+            <h5 class="card-title">{{ competicion.nombre }}</h5>
+            <p class="card-text">{{ competicion.texto }}</p>
+            <a routerLink="/equipos" class="btn btn-primary btn-animado">Ver</a>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="container my-5">
+  <h2 class="text-center mb-4">Información importante</h2>
+  <div class="accordion" id="accordionInfo">
+    <div class="accordion-item">
+      <h2 class="accordion-header">
+        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseInscripcion">Inscripciones</button>
+      </h2>
+      <div id="collapseInscripcion" class="accordion-collapse collapse show" data-bs-parent="#accordionInfo">
+        <div class="accordion-body">Las inscripciones estarán abiertas hasta el 30 de septiembre. Usa el botón "Inscribirse" del inicio.</div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCalendario">Calendario</button>
+      </h2>
+      <div id="collapseCalendario" class="accordion-collapse collapse" data-bs-parent="#accordionInfo">
+        <div class="accordion-body">Consulta las jornadas en la sección de Resultados.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<app-inscripcion #inscripcion />

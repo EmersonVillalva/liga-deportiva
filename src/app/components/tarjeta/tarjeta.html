@@ -1,0 +1,12 @@
+<div class="card card-animada h-100">
+  <div class="card-body d-flex flex-column">
+    @if (etiqueta) {
+      <span class="badge text-bg-secondary align-self-start mb-2">{{ etiqueta }}</span>
+    }
+    <h5 class="card-title">{{ titulo }}</h5>
+    <p class="card-text">{{ texto }}</p>
+    <button type="button" class="btn btn-primary btn-animado mt-auto align-self-start" (click)="ver.emit()">
+      {{ textoBoton }}
+    </button>
+  </div>
+</div>
